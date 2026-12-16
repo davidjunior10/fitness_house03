@@ -1,0 +1,1 @@
+export default function A() { return <div role="status" className="grid gap-4"><span className="sr-only">A carregar</span><div className="h-9 w-56 rounded bg-linha motion-safe:animate-pulse" /><div className="h-56 rounded-lg bg-white motion-safe:animate-pulse" /><div className="h-40 rounded-lg bg-white motion-safe:animate-pulse" /></div>; }

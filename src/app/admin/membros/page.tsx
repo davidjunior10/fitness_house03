@@ -1,0 +1,11 @@
+import Link from "next/link";
+import { Titulo, Vazio } from "@/components/App";
+import { q } from "@/lib/db";
+import { fmtDataHora, fmtDia } from "@/lib/datas";
+import { exigirPapel } from "@/lib/sessao";
+export const metadata = { title: "Membros" };
+export default async function M({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  await exigirPapel("admin"); const s = (await searchParams).q, b = typeof s === "string" && s.trim() ? `%${s.trim().slice(0, 80).replace(/[\\%_]/g, "\\$&")}%` : null;
+  const m = await q<{ id: string; name: string; email: string; role: string; createdAt: Date; phone: string | null; plan_name: string | null; ends_on: string | null }>`select u.id, u.name, u.email, u.role, u."createdAt", p.phone, a.plan_name, a.ends_on from "user" u left join profiles p on p.user_id=u.id left join lateral (select plan_name, ends_on from memberships where user_id=u.id and status='ativa' and ends_on>=current_date order by ends_on desc limit 1) a on true where ${b}::text is null or u.name ilike ${b} or u.email ilike ${b} or p.phone ilike ${b} order by u."createdAt" desc limit 200`;
+  return <><Titulo>Membros</Titulo><section className="painel overflow-x-auto"><form role="search" className="mb-4 flex max-w-lg items-end gap-3"><div className="campo flex-1"><label htmlFor="q">Nome, email ou telefone</label><input id="q" name="q" type="search" className="entrada" defaultValue={s} /></div><button className="btn btn-linha">Procurar</button></form>{m.length ? <table className="tabela pilha"><thead><tr><th>Nome</th><th>Contacto</th><th>Plano</th><th>Papel</th><th>Conta criada</th></tr></thead><tbody>{m.map((x) => <tr key={x.id}><td data-r="Nome"><Link className="inline-flex min-h-11 items-center font-bold underline" href={`/admin/membros/${x.id}`}>{x.name}</Link></td><td data-r="Contacto"><span>{x.email}<br />{x.phone}</span></td><td data-r="Plano">{x.plan_name ? <span>{x.plan_name}<br /><span className="dica">até {fmtDia(x.ends_on!)}</span></span> : "Sem plano"}</td><td data-r="Papel">{x.role}</td><td className="whitespace-nowrap" data-r="Conta criada">{fmtDataHora(x.createdAt)}</td></tr>)}</tbody></table> : <Vazio titulo="Nenhuma conta encontrada." />}</section></>;
+}
