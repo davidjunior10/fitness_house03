@@ -1,10 +1,14 @@
 import "server-only";
 import { cache } from "react";
 import { q } from "./db";
-export const definicoes = cache(async () => Object.fromEntries((await q<{ key: string; value: string }>`select key, value from settings`).map((r) => [r.key, r.value])) as Record<string, string>);
+import { configurado } from "./ambiente";
+import V from "./vitrine.json";
+export const definicoes = cache(async () => (!configurado ? V.definicoes : Object.fromEntries((await q<{ key: string; value: string }>`select key, value from settings`).map((r) => [r.key, r.value]))) as Record<string, string>);
 export type Plano = { id: string; name: string; description: string; price_kz: number; months: number; saving: string | null; family_discount: boolean; featured: boolean; active: boolean; sort: number };
-export const planos = cache(() => q<Plano>`select * from plans where active order by sort`);
+export const planos = cache(async () => !configurado ? (V.planos as Plano[]) : q<Plano>`select * from plans where active order by sort`);
 export type Servico = { id: string; slug: string; name: string; summary: string; description: string; image: string; sort: number; active: boolean };
-export const servicos = cache(() => q<Servico>`select * from services where active order by sort`);
+export const servicos = cache(async () => !configurado ? (V.servicos as Servico[]) : q<Servico>`select * from services where active order by sort`);
+export type Pergunta = { id: string; question: string; answer: string };
+export const perguntas = cache(async () => !configurado ? (V.faqs as Pergunta[]) : q<Pergunta>`select id, question, answer from faqs order by sort`);
 export const mapa = (u: "huambo" | "caala") => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u === "huambo" ? "Largo Angola Cuba, Huambo, Angola" : "Centralidade da Caála, Quadra 55, Huambo, Angola")}`;
 export const FACEBOOK = "https://www.facebook.com/profile.php?id=61594314121204";

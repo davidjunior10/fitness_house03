@@ -1,13 +1,19 @@
-# Publicar (Supabase e Vercel)
+# Publicar na Vercel
 
-Nada foi criado nem publicado. Os dois serviços têm planos pagos: confirma os preços antes.
+Cada envio para o ramo `main` do GitHub publica o site.
 
-1. **Supabase.** Cria um projeto só para o Fitness House. Em Connect, copia duas ligações: *Session pooler* (porta 5432) para os comandos abaixo e *Transaction pooler* (porta 6543) para a aplicação. Descarrega o certificado em Database Settings, SSL. Tira qualquer `?sslmode=` do endereço.
-2. **Preparar a base**, no teu computador, com `DATABASE_URL` (Session pooler) e `DATABASE_CA_CERT` num `.env.local` temporário: `npm run db:migrate` e `npm run db:seed`.
-3. **Vercel.** Cria o projeto a partir desta pasta e preenche as variáveis do `.env.example`. Gera segredos novos. Não uses os do computador. `BETTER_AUTH_URL` é o endereço final, com `https://`. Escolhe a região mais próxima da base.
-4. **Tarefa diária.** O `vercel.json` já chama `/api/cron/lembretes` às 04h00 UTC, 05h00 em Angola. Precisa de `CRON_SECRET`.
-5. **Primeira conta.** Regista-te no site publicado e corre `npm run admin -- o-teu-email` com a ligação de produção.
-6. **Depois.** Repõe o `.env.local` para a base local. Ativa as cópias de segurança no Supabase e experimenta repor uma.
+## Sem base de dados: modo vitrine
+Se faltar `DATABASE_URL` ou `BETTER_AUTH_SECRET`, o site mostra as páginas públicas com `src/lib/vitrine.json`. Contas, encomendas, mensagens e painel ficam desligados e dizem-no. O conteúdo refaz-se com `node scripts/vitrine.mjs`, a partir da base local.
+
+## Ligar tudo
+1. **Base de dados.** No projeto da Vercel, abre Storage, cria uma base Neon (Postgres) na região de Frankfurt e liga-a ao projeto, só ao ambiente Production. A Vercel preenche `DATABASE_URL` e `DATABASE_URL_UNPOOLED`. Confirma o plano e o preço antes de aceitar.
+2. **Segredos.** Em Settings, Environment Variables, cria `BETTER_AUTH_SECRET` e `CRON_SECRET`, cada um com um valor diferente gerado por `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`. Não uses os do computador. Com domínio próprio, junta `BETTER_AUTH_URL` com o endereço final.
+3. **Publicar de novo.** Em Deployments, escolhe Redeploy. Antes de compilar, `scripts/preparar.mjs` cria as tabelas, os dados iniciais e o catálogo. Pode repetir-se: não altera o que a equipa editou.
+4. **Região.** Em Settings, Functions, escolhe a região da base (Frankfurt, fra1). Longe dela, cada página demora mais.
+5. **Primeira conta de administração.** Regista-te no site publicado. Depois corre `npm run admin -- o-teu-email` com a ligação de produção num `.env.local` temporário, e repõe a ligação local a seguir.
+
+A tarefa diária de `vercel.json` corre às 04h00 UTC, 05h00 em Angola, e precisa de `CRON_SECRET`.
+Com Supabase em vez de Neon, usa o *Transaction pooler* em `DATABASE_URL`, o *Session pooler* em `DATABASE_URL_UNPOOLED`, sem `?sslmode=`, e o certificado em `DATABASE_CA_CERT`.
 
 ## Antes de abrir ao público
 - [ ] Titulares e IBAN confirmados com o banco

@@ -1,0 +1,772 @@
+{
+ "definicoes": {
+  "familia": "3 ou mais pessoas da mesma casa têm 10% de desconto por pessoa no plano trimestral.",
+  "horario_manha": "05h00 às 10h00",
+  "horario_tarde": "14h30 às 21h00",
+  "inscricao_kz": "3000",
+  "inscricao_texto": "3.000 Kz",
+  "telefone": "924 391 615"
+ },
+ "planos": [
+  {
+   "id": "499634f2-b4b3-40bf-9486-37a6f52d7b8c",
+   "name": "Mensal de musculação",
+   "description": "Acesso à sala de musculação",
+   "price_kz": 8000,
+   "months": 1,
+   "saving": null,
+   "family_discount": false,
+   "featured": false,
+   "active": true,
+   "sort": 0
+  },
+  {
+   "id": "6b516682-f08f-45bb-ba81-65500da4b1ce",
+   "name": "Mensal de aeróbica ou funcional",
+   "description": "Aeróbica, musculação ou funcional",
+   "price_kz": 8000,
+   "months": 1,
+   "saving": null,
+   "family_discount": false,
+   "featured": false,
+   "active": true,
+   "sort": 1
+  },
+  {
+   "id": "0c412c7b-0ccc-40fb-a0af-56ea74194f2f",
+   "name": "Trimestral",
+   "description": "Três meses de treino seguido",
+   "price_kz": 21000,
+   "months": 3,
+   "saving": "Poupa 3.000 Kz",
+   "family_discount": true,
+   "featured": true,
+   "active": true,
+   "sort": 2
+  },
+  {
+   "id": "94f937c9-aebc-48c9-a531-a15a3719526f",
+   "name": "Semestral",
+   "description": "Seis meses de treino seguido",
+   "price_kz": 40000,
+   "months": 6,
+   "saving": "Poupa 8.000 Kz",
+   "family_discount": false,
+   "featured": false,
+   "active": true,
+   "sort": 3
+  },
+  {
+   "id": "6d115311-e574-40e0-9f01-1b3932d25101",
+   "name": "Anual",
+   "description": "Um ano inteiro de treino",
+   "price_kz": 80000,
+   "months": 12,
+   "saving": "Dois meses grátis",
+   "family_discount": false,
+   "featured": false,
+   "active": true,
+   "sort": 4
+  }
+ ],
+ "servicos": [
+  {
+   "id": "dca011a2-3904-424d-b34a-5b478b8f86ed",
+   "slug": "musculacao",
+   "name": "Musculação",
+   "summary": "Pesos livres, máquinas e barras para ganhar força.",
+   "description": "Supinos, prensa, polias, halteres e barras na mesma sala. Trabalhas ao teu ritmo e pedes ajuda à equipa quando precisares de corrigir um movimento.",
+   "image": "supino",
+   "sort": 0,
+   "active": true
+  },
+  {
+   "id": "b29a7459-bb40-440d-9474-09831c106178",
+   "slug": "aerobica",
+   "name": "Aeróbica",
+   "summary": "Treino em grupo, com ritmo do início ao fim.",
+   "description": "Passos, step e movimentos contínuos em grupo. Treinas a resistência com a turma a puxar por ti.",
+   "image": "aerobica",
+   "sort": 1,
+   "active": true
+  },
+  {
+   "id": "466fb962-f7b2-4755-b877-a7cf27fb9b33",
+   "slug": "funcional",
+   "name": "Funcional",
+   "summary": "O corpo inteiro a trabalhar em conjunto.",
+   "description": "Agachar, empurrar, puxar e saltar em circuitos. É um treino que junta força, equilíbrio e resistência.",
+   "image": "funcional",
+   "sort": 2,
+   "active": true
+  },
+  {
+   "id": "d413bbd2-7162-4b8b-a99e-03b1592b3605",
+   "slug": "boxe",
+   "name": "Boxe",
+   "summary": "Luvas, saco e muito trabalho de pernas.",
+   "description": "Técnica de golpes, deslocação e trabalho de saco. Cada assalto treina a coordenação e o fôlego.",
+   "image": "boxe",
+   "sort": 3,
+   "active": true
+  },
+  {
+   "id": "0485270e-0a73-4eb2-81ad-f7172e5c991e",
+   "slug": "artes-marciais",
+   "name": "Artes marciais",
+   "summary": "Técnica, respeito e disciplina, também para os mais novos.",
+   "description": "Aprende-se a técnica com calma e repete-se até sair bem. Há turmas com crianças; confirma as idades e os horários na receção.",
+   "image": "artes-marciais",
+   "sort": 4,
+   "active": true
+  }
+ ],
+ "faqs": [
+  {
+   "id": "22c2f25b-d8e7-4f62-8ac5-212823bb5523",
+   "question": "Como posso pagar o plano?",
+   "answer": "Por TPA no ginásio ou por transferência bancária. Se escolheres transferência, envias o comprovativo na tua área e a equipa valida."
+  },
+  {
+   "id": "1c31ea95-b8eb-47aa-9d05-44af66c3ea88",
+   "question": "Quanto custa a inscrição?",
+   "answer": "3.000 Kz, pagos uma vez na primeira adesão."
+  },
+  {
+   "id": "f7d8b5bc-3519-44a3-819a-f1f0ffd0c3ba",
+   "question": "Há desconto para famílias?",
+   "answer": "Sim. Quando 3 ou mais pessoas da mesma casa aderem ao plano trimestral, cada uma tem 10% de desconto. A equipa confirma na receção."
+  },
+  {
+   "id": "f698d54a-c6de-4d04-9ffb-bcbdf762fc74",
+   "question": "Qual é o horário?",
+   "answer": "De manhã, das 05h00 às 10h00. À tarde, das 14h30 às 21h00. Confirma os feriados por telefone."
+  },
+  {
+   "id": "ca4b8096-fe53-4d38-94a8-d36e263004a1",
+   "question": "Onde fica o ginásio?",
+   "answer": "Temos duas unidades: no Huambo, no Largo Angola/Cuba, e na Caála, na Centralidade, Quadra 55."
+  },
+  {
+   "id": "8fb5356c-a3a8-44be-8f1e-829f010bd1de",
+   "question": "Como recebo o que compro na loja?",
+   "answer": "Escolhes a unidade e levantas lá a encomenda quando te avisarmos que está pronta."
+  },
+  {
+   "id": "df77533f-24a8-442c-af55-ced981a6b2b9",
+   "question": "Quem pode usar a área de membro?",
+   "answer": "Maiores de 18 anos, com conta criada neste site. Serve para acompanhar o peso, os desafios e a alimentação."
+  },
+  {
+   "id": "b2206219-818c-41f7-b80e-db1b38edcbde",
+   "question": "Os valores da alimentação são exatos?",
+   "answer": "São estimativas. Os nutrientes vêm de uma tabela oficial, mas as quantidades dependem do que registas. Não substituem um nutricionista ou um médico."
+  }
+ ],
+ "categorias": [
+  {
+   "id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "slug": "suplementos",
+   "name": "Suplementos",
+   "sort": 0
+  },
+  {
+   "id": "ba59f2c5-5aa7-428c-8edd-2551cce3dd93",
+   "slug": "roupa",
+   "name": "Roupa",
+   "sort": 1
+  },
+  {
+   "id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "slug": "equipamento",
+   "name": "Equipamento",
+   "sort": 2
+  },
+  {
+   "id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "slug": "acessorios",
+   "name": "Acessórios",
+   "sort": 3
+  }
+ ],
+ "produtos": [
+  {
+   "id": "6db063d3-7831-4c79-bf4f-36b6591ec0b7",
+   "slug": "proteina-whey",
+   "name": "Proteína whey",
+   "description": "Proteína de soro de leite em pó, para juntar a água ou leite. Ajuda a completar a proteína do dia. Contém leite. Lê sempre o rótulo. Se estás grávida, tomas medicação ou tens algum problema de saúde, fala primeiro com um médico.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": true,
+   "sample": false,
+   "images": [
+    "b12222e2-7975-44db-934f-97d7d9207586"
+   ]
+  },
+  {
+   "id": "567e4cf1-1d61-4a4f-afb7-5821582639c4",
+   "slug": "proteina-vegetal",
+   "name": "Proteína vegetal",
+   "description": "Proteína em pó de origem vegetal, para quem não consome leite. Mistura-se com água ou bebida vegetal. Lê sempre o rótulo. Se estás grávida, tomas medicação ou tens algum problema de saúde, fala primeiro com um médico.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "43659170-0667-4cc1-8402-d0f2fce56be0"
+   ]
+  },
+  {
+   "id": "47b62aef-eb75-481c-a086-aa015c050fbb",
+   "slug": "hipercalorico",
+   "name": "Hipercalórico",
+   "description": "Pó com hidratos de carbono e proteína, para quem precisa de comer mais e tem pouco apetite. Lê sempre o rótulo. Se estás grávida, tomas medicação ou tens algum problema de saúde, fala primeiro com um médico.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "2a6ad35f-67e4-4032-bcb8-859cab353d92"
+   ]
+  },
+  {
+   "id": "f3e68fbb-2350-40d0-a3f3-0a52c2dcdcff",
+   "slug": "creatina-mono-hidratada",
+   "name": "Creatina mono-hidratada",
+   "description": "Creatina em pó, sem sabor, para misturar com água. Usa-se em treinos de força e de esforço curto. Lê sempre o rótulo. Se estás grávida, tomas medicação ou tens algum problema de saúde, fala primeiro com um médico.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": true,
+   "sample": false,
+   "images": [
+    "ad0a10fc-85f8-4c81-a49a-445b4c72447d"
+   ]
+  },
+  {
+   "id": "d4012e42-22eb-42d9-8761-c06631353465",
+   "slug": "bcaa",
+   "name": "BCAA",
+   "description": "Aminoácidos de cadeia ramificada em pó, para beber antes, durante ou depois do treino. Lê sempre o rótulo. Se estás grávida, tomas medicação ou tens algum problema de saúde, fala primeiro com um médico.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "d834c5ca-97f3-4577-9350-c4612478a2fe"
+   ]
+  },
+  {
+   "id": "56880a1e-c23e-4945-b09a-8f3206e6d8fe",
+   "slug": "pre-treino",
+   "name": "Pré-treino",
+   "description": "Bebida em pó para antes do treino. Costuma ter cafeína: evita ao fim do dia e não juntes a outras fontes. Lê sempre o rótulo. Se estás grávida, tomas medicação ou tens algum problema de saúde, fala primeiro com um médico.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "345a4254-c024-4dbf-894b-fa5de299301c"
+   ]
+  },
+  {
+   "id": "999c3957-f68d-43b9-a0db-033f512b8815",
+   "slug": "barras-de-proteina",
+   "name": "Barras de proteína",
+   "description": "Barra para levar no saco e comer depois do treino ou entre refeições. Confirma os alergénios no rótulo.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "732043a5-6e8c-409a-aa6d-1047be861117",
+   "category": "Suplementos",
+   "category_slug": "suplementos",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "1d1d0c5d-6e97-4342-97bf-17f500a957b4"
+   ]
+  },
+  {
+   "id": "7b47c8b7-7c13-4937-9f34-2c83935b8ec7",
+   "slug": "t-shirt-de-treino",
+   "name": "T-shirt de treino",
+   "description": "Camisola leve de manga curta, para treinar com liberdade de movimentos. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "ba59f2c5-5aa7-428c-8edd-2551cce3dd93",
+   "category": "Roupa",
+   "category_slug": "roupa",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "77126be3-5993-41ce-99a1-84c98ec1687b"
+   ]
+  },
+  {
+   "id": "ba5f7109-ab7d-4dc8-8422-67cd301c6542",
+   "slug": "t-shirt-vermelha",
+   "name": "T-shirt vermelha",
+   "description": "Camisola de manga curta para o treino e para o dia a dia. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "ba59f2c5-5aa7-428c-8edd-2551cce3dd93",
+   "category": "Roupa",
+   "category_slug": "roupa",
+   "active": true,
+   "featured": true,
+   "sample": false,
+   "images": [
+    "5707e3da-8694-42a4-a94e-a2e9b35a71bd"
+   ]
+  },
+  {
+   "id": "d9a5d498-7701-4e16-9deb-51c54e27bdb6",
+   "slug": "camisola-sem-mangas",
+   "name": "Camisola sem mangas",
+   "description": "Regata larga nos ombros, boa para treinos de força. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "ba59f2c5-5aa7-428c-8edd-2551cce3dd93",
+   "category": "Roupa",
+   "category_slug": "roupa",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "9181c4c0-7359-4784-a524-aab4ffe29fe6"
+   ]
+  },
+  {
+   "id": "825ce816-b69e-4fef-a85a-1bed65be83c6",
+   "slug": "calcoes-de-treino",
+   "name": "Calções de treino",
+   "description": "Calções leves com cordão na cintura. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "ba59f2c5-5aa7-428c-8edd-2551cce3dd93",
+   "category": "Roupa",
+   "category_slug": "roupa",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "ab930c1d-f1ae-46da-a66d-fdd9b74fd885"
+   ]
+  },
+  {
+   "id": "66637c52-3f9e-4e2e-a4a3-84dd370cb753",
+   "slug": "leggings",
+   "name": "Leggings",
+   "description": "Leggings de cintura subida para musculação, aeróbica e funcional. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "ba59f2c5-5aa7-428c-8edd-2551cce3dd93",
+   "category": "Roupa",
+   "category_slug": "roupa",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "40852165-a4bd-4cdc-8eb2-f6d1fceafbbe"
+   ]
+  },
+  {
+   "id": "bbd85c7b-1dc2-406d-818e-4fdfdff6ea6e",
+   "slug": "par-de-halteres",
+   "name": "Par de halteres",
+   "description": "Dois halteres para treinar em casa. Diz à equipa o peso que procuras.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": true,
+   "sample": false,
+   "images": [
+    "7548b14c-3790-4697-b45d-6ac5ef3f3d33"
+   ]
+  },
+  {
+   "id": "220e4cda-e659-4d61-b99e-d74dc015b8f7",
+   "slug": "kettlebell",
+   "name": "Kettlebell",
+   "description": "Peso com pega para balanços, agachamentos e remadas. Diz à equipa o peso que procuras.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "cd990514-fc1f-4278-99d6-6619a30a3253"
+   ]
+  },
+  {
+   "id": "a88a8e11-da91-4e4b-b3aa-3f1da5e27a66",
+   "slug": "anilhas",
+   "name": "Anilhas",
+   "description": "Discos para carregar barras. Confirma o diâmetro do furo da tua barra antes de escolher.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "7e8a674b-c29a-452e-9933-f66fa9d8d226"
+   ]
+  },
+  {
+   "id": "8a5954c1-fcab-465b-949b-977374f75f2d",
+   "slug": "barra-com-discos",
+   "name": "Barra com discos",
+   "description": "Conjunto de barra e discos para agachamento, supino e peso morto em casa.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "8a0cd12c-f9da-4f09-a49d-321612a44680"
+   ]
+  },
+  {
+   "id": "daa908aa-014e-4d17-a5f1-f81e72435be6",
+   "slug": "banco-ajustavel",
+   "name": "Banco ajustável",
+   "description": "Banco com encosto regulável para supino, remada e ombros.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "8de29a92-d326-4520-b10b-42f07116df36"
+   ]
+  },
+  {
+   "id": "5b9201d2-8170-44ad-bf90-3e3539286265",
+   "slug": "step-de-aerobica",
+   "name": "Step de aeróbica",
+   "description": "Plataforma para aulas de step e treinos de cardio em casa.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "c1a6cc4a-3817-40bf-b41d-2b663a4420a4"
+   ]
+  },
+  {
+   "id": "e6ac04fb-d16c-45ce-a55f-c86bb568fe16",
+   "slug": "tapete-de-treino",
+   "name": "Tapete de treino",
+   "description": "Tapete enrolável para abdominais, alongamentos e treino no chão.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "4528a65c-e461-4c44-a01d-858de83649a2"
+   ]
+  },
+  {
+   "id": "525afcaa-4d2d-4b91-9b7b-3d240ed8e045",
+   "slug": "bola-de-pilates",
+   "name": "Bola de pilates",
+   "description": "Bola insuflável para equilíbrio, abdominais e mobilidade. Escolhe o tamanho pela tua altura.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "195d683c-0ae0-41ad-bedd-9597818d2aa8"
+   ]
+  },
+  {
+   "id": "7dd8a75c-67cd-4c2b-9ee4-a75a0afebe44",
+   "slug": "roda-abdominal",
+   "name": "Roda abdominal",
+   "description": "Roda com duas pegas para treinar o abdómen. Começa de joelhos.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "7512be68-7708-4217-850a-df5a18a16453"
+   ]
+  },
+  {
+   "id": "f04db742-0d9b-4d91-9a77-eb6868c691d6",
+   "slug": "rolo-de-massagem",
+   "name": "Rolo de massagem",
+   "description": "Rolo texturado para soltar os músculos antes ou depois do treino.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "8e6bdf78-a673-43a4-aebf-04927876a637"
+   ]
+  },
+  {
+   "id": "30f6aff5-5036-4fed-9c5e-1a6cdbe8a63d",
+   "slug": "caneleiras-com-peso",
+   "name": "Caneleiras com peso",
+   "description": "Par de pesos de velcro para tornozelos, usado em exercícios de pernas e glúteos.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "466c40ee-9699-4620-b3b8-e0a868eaf20c",
+   "category": "Equipamento",
+   "category_slug": "equipamento",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "002161d3-c1a9-4cc5-9080-9351cfdd7aa1"
+   ]
+  },
+  {
+   "id": "1cb2bdba-8f88-4563-8824-87b4ea0b1e6d",
+   "slug": "luvas-de-treino",
+   "name": "Luvas de treino",
+   "description": "Luvas sem dedos para proteger as mãos nas barras e nos halteres. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "a4f414ce-f375-43a7-a7ac-7f3f5667cb16"
+   ]
+  },
+  {
+   "id": "1f15d625-22f4-45c8-a831-73a87ec8e07c",
+   "slug": "luvas-de-boxe",
+   "name": "Luvas de boxe",
+   "description": "Par de luvas para saco e treino a dois. A equipa ajuda-te a escolher o peso certo.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "23a967f9-b3b2-47c3-8cf6-7fbbed3d66a4"
+   ]
+  },
+  {
+   "id": "e13cea1a-4d07-481b-8034-f9f1b717fcdb",
+   "slug": "ligaduras-de-boxe",
+   "name": "Ligaduras de boxe",
+   "description": "Par de ligaduras para proteger os punhos e os dedos por baixo das luvas.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "c23a2648-4a7d-4743-b80e-00a714b8b8ae"
+   ]
+  },
+  {
+   "id": "c84d7ceb-834a-4d52-bd76-f3f9d8d3f4ca",
+   "slug": "cinto-de-musculacao",
+   "name": "Cinto de musculação",
+   "description": "Cinto para dar apoio ao tronco em agachamentos e levantamentos pesados. Pergunta pelos tamanhos na receção.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "57c134eb-e85f-43a8-a2a1-da72470e0e3c"
+   ]
+  },
+  {
+   "id": "5d78f4bc-4bc2-4ca0-be97-ca6942af7dbc",
+   "slug": "fitas-de-pulso",
+   "name": "Fitas de pulso",
+   "description": "Fitas que prendem a mão à barra quando a pega falha antes das costas.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "28dee054-d2d1-4123-b53c-94014974d8b8"
+   ]
+  },
+  {
+   "id": "8efdeac4-1af6-4176-bf48-bb892c2c32db",
+   "slug": "corda-de-saltar",
+   "name": "Corda de saltar",
+   "description": "Corda com pegas para aquecer ou fazer cardio em pouco espaço.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "52a9fae0-1e19-448c-86c9-b512528c6ea7"
+   ]
+  },
+  {
+   "id": "137b14a2-ecb3-41b7-90c9-702ce459fa7e",
+   "slug": "bandas-elasticas",
+   "name": "Bandas elásticas",
+   "description": "Três bandas com resistências diferentes para aquecer, alongar e treinar em casa.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "117315c7-47e6-47cb-b3e0-afc131a15073"
+   ]
+  },
+  {
+   "id": "6e3ea5d3-96fd-475d-8282-faf728dd3401",
+   "slug": "shaker",
+   "name": "Shaker",
+   "description": "Copo com tampa para misturar proteína e outros pós sem grumos.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "f730e50e-e383-44e3-b179-f2fb87eb49a0"
+   ]
+  },
+  {
+   "id": "8b1f0f49-de0f-49d1-9f82-4563b201b40c",
+   "slug": "garrafa-de-agua",
+   "name": "Garrafa de água",
+   "description": "Garrafa reutilizável para teres água à mão durante todo o treino.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "3602f26d-5a75-4b0f-a841-a140e5e14e5d"
+   ]
+  },
+  {
+   "id": "0fb3e995-209e-4a61-b8a7-86b5f0f90a62",
+   "slug": "toalha-de-treino",
+   "name": "Toalha de treino",
+   "description": "Toalha para pôr no banco e limpar o suor. Na sala, usa sempre a tua.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "4b8befaa-f92e-4e88-b364-2a1052eedd18"
+   ]
+  },
+  {
+   "id": "76f88cf7-df30-4d50-ac01-ec1a4ac3a15f",
+   "slug": "saco-de-desporto",
+   "name": "Saco de desporto",
+   "description": "Saco com espaço para a roupa, os ténis e a garrafa.\n\nImagem ilustrativa.",
+   "price_kz": null,
+   "stock": 0,
+   "category_id": "e19dba64-f80a-4e65-bf36-10bcf4dd98c1",
+   "category": "Acessórios",
+   "category_slug": "acessorios",
+   "active": true,
+   "featured": false,
+   "sample": false,
+   "images": [
+    "340710d8-2ed7-4af0-9c11-2b3298f2c0ea"
+   ]
+  }
+ ]
+}

@@ -3,11 +3,20 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { q } from "./db";
 import { utilizador } from "./sessao";
+import { configurado } from "./ambiente";
+import V from "./vitrine.json";
 export type Produto = { id: string; slug: string; name: string; description: string; price_kz: number | null; stock: number; category_id: string | null; category: string | null; category_slug: string | null; active: boolean; featured: boolean; sample: boolean; images: string[] };
 export const COOKIE = "fh_carrinho";
 const uuid = (s?: string) => (s && /^[0-9a-f-]{36}$/i.test(s) ? s : null);
 
-export async function produtos(f: { busca?: string; categoria?: string; ordem?: string; stock?: boolean; min?: number; max?: number; destaque?: boolean; slug?: string; todos?: boolean; id?: string } = {}) {
+type Filtro = { busca?: string; categoria?: string; ordem?: string; stock?: boolean; min?: number; max?: number; destaque?: boolean; slug?: string; todos?: boolean; id?: string };
+/** Os mesmos filtros, sobre o conteúdo inicial, enquanto não há base de dados. */
+function daVitrine(f: Filtro) {
+  const b = f.busca?.toLowerCase(), l = (V.produtos as Produto[]).filter((p) => (!f.slug || p.slug === f.slug) && (!f.id || p.id === f.id) && (!b || `${p.name} ${p.description}`.toLowerCase().includes(b)) && (!f.categoria || p.category_slug === f.categoria) && (!f.stock || p.stock > 0) && (!f.destaque || p.featured) && (f.min == null || (p.price_kz != null && p.price_kz >= f.min)) && (f.max == null || (p.price_kz != null && p.price_kz <= f.max)));
+  return f.ordem === "nome" ? l.sort((a, z) => a.name.localeCompare(z.name, "pt")) : l;
+}
+export async function produtos(f: Filtro = {}) {
+  if (!configurado) return daVitrine(f);
   const b = f.busca ? `%${f.busca.slice(0, 80).replace(/[\\%_]/g, "\\$&")}%` : null;
   const ordem = ["preco-asc", "preco-desc", "nome"].includes(f.ordem ?? "") ? f.ordem : "recentes";
   return q<Produto>`
@@ -23,10 +32,11 @@ export async function produtos(f: { busca?: string; categoria?: string; ordem?: 
     order by case when ${ordem}='preco-asc' then p.price_kz end asc, case when ${ordem}='preco-desc' then p.price_kz end desc nulls last,
       case when ${ordem}='nome' then p.name end asc, p.created_at desc limit 200`;
 }
-export const categorias = cache(() => q<{ id: string; slug: string; name: string; sort: number }>`select * from categories order by sort, name`);
+export const categorias = cache(async () => !configurado ? V.categorias : q<{ id: string; slug: string; name: string; sort: number }>`select * from categories order by sort, name`);
 
 /** Carrinho atual. Com sessão usa sempre o do utilizador; sem sessão, o do cookie (nunca o de outra conta). */
 export const carrinhoId = cache(async () => {
+  if (!configurado) return null;
   const u = await utilizador();
   if (u) return (await q<{ id: string }>`select id from carts where user_id=${u.id}`)[0]?.id ?? null;
   const c = uuid((await cookies()).get(COOKIE)?.value);

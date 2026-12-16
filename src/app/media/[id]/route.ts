@@ -1,10 +1,13 @@
 import sharp from "sharp";
 import { q } from "@/lib/db";
 import { utilizador } from "@/lib/sessao";
+import { configurado } from "@/lib/ambiente";
+import V from "@/lib/vitrine.json";
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const nada = () => new Response("Não encontrado", { status: 404 });
   if (!/^[0-9a-f-]{36}$/i.test(id)) return nada();
+  if (!configurado) { const p = V.produtos.find((x) => x.images.includes(id)); return p ? new Response(null, { status: 307, headers: { location: `/img/loja/${p.slug}.webp`, "cache-control": "public, max-age=300" } }) : nada(); }
   const [m] = await q<{ owner_id: string | null; kind: string; mime: string }>`select owner_id, kind, mime from media where id=${id}`;
   if (!m) return nada();
   const publico = m.kind === "produto" || m.kind === "conteudo";

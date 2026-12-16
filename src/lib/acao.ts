@@ -1,11 +1,13 @@
 import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
+import { configurado, DESLIGADO } from "./ambiente";
 export type Estado = { ok?: string; erro?: string; campos?: Record<string, string>; dados?: unknown };
 /** Erro com mensagem segura para mostrar ao utilizador. */
 export class Aviso extends Error {}
 /** Valida (descartando chaves desconhecidas), executa e devolve erros opacos. */
 export async function executar<S extends z.ZodType>(esquema: S, form: FormData, fn: (d: z.infer<S>) => Promise<Estado | void>): Promise<Estado> {
+  if (!configurado) return { erro: DESLIGADO };
   const cru: Record<string, unknown> = {};
   for (const [k, v] of form) if (!k.startsWith("$")) cru[k] = v === "" ? undefined : v;
   const r = esquema.safeParse(cru);

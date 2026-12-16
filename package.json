@@ -13,6 +13,7 @@
     "admin": "node scripts/admin.mjs",
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "node scripts/preparar.mjs && next build",
     "start": "next start",
     "local": "node scripts/local.mjs",
     "catalogo": "node scripts/catalogo.mjs",

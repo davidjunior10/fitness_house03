@@ -3,6 +3,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "./auth";
+import { configurado } from "./ambiente";
 import { q } from "./db";
 import { hojeEm } from "./datas";
 import type { Perfil } from "./fitness";
@@ -12,6 +13,7 @@ export type Utilizador = { id: string; name: string; email: string; role: Papel 
 
 /** Lê a sessão e volta a ler o papel na base de dados, para uma despromoção ter efeito imediato. */
 export const utilizador = cache(async (): Promise<Utilizador | null> => {
+  if (!configurado) return null;
   const s = await auth.api.getSession({ headers: await headers() });
   if (!s) return null;
   const [u] = await q<Utilizador>`select id, name, email, role from "user" where id=${s.user.id}`;

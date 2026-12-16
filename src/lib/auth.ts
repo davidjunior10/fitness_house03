@@ -2,14 +2,15 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { pool, q } from "./db";
+import { configurado, SITE } from "./ambiente";
 import { dentroDoLimite } from "./limite";
 import { emailAtivo, enviarEmail } from "./email";
 
-const secret = process.env.BETTER_AUTH_SECRET;
-if (!secret && process.env.NEXT_PHASE !== "phase-production-build") throw new Error("BETTER_AUTH_SECRET em falta");
+// em modo vitrine ninguém entra: o segredo é aleatório e a rota de autenticação está fechada
+const secret = configurado ? process.env.BETTER_AUTH_SECRET : crypto.randomUUID() + crypto.randomUUID();
 
 export const auth = betterAuth({
-  secret, baseURL: process.env.BETTER_AUTH_URL, database: pool, telemetry: { enabled: false },
+  secret, baseURL: SITE, database: pool, telemetry: { enabled: false },
   user: {
     deleteUser: { enabled: true, beforeDelete: async (user) => {
       const [x] = await q<{ ultimo: boolean }>`select role='admin' and (select count(*) from "user" where role='admin')=1 ultimo from "user" where id=${user.id}`;

@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
+import { SITE } from "@/lib/ambiente";
 import "./globals.css";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--archivo", display: "swap" });
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE),
   title: { default: "Fitness House | Ginásio no Huambo e na Caála", template: "%s | Fitness House" },
   description: "Musculação, aeróbica, funcional, boxe e artes marciais no Huambo e na Caála. Planos a partir de 8.000 Kz por mês.",
   openGraph: { siteName: "Fitness House", locale: "pt_AO", type: "website", images: ["/img/turma-quadro.webp"] },

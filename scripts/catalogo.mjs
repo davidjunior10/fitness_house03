@@ -89,6 +89,8 @@ if (process.argv[2] === "--ver") { // folha de contacto, para rever os desenhos 
   await sharp({ create: { width: 9 * t, height: Math.ceil(LISTA.length / 9) * t, channels: 3, background: "#fff" } }).composite(c).jpeg().toFile(process.argv[3]); process.exit(0);
 }
 const c = new pg.Client(ligacao); await c.connect(); let n = 0;
+// numa publicação só corre da primeira vez: um produto que a equipa apagou não volta a aparecer
+if (process.argv.includes("--uma-vez") && (await c.query("select 1 from settings where key='catalogo_criado' union all select 1 from products limit 1")).rowCount) { await c.end(); console.log("Catálogo já criado."); process.exit(0); }
 for (const [cat, nome, desc, svg, dest] of [...LISTA].reverse()) {
   const b = await desenho(svg);
   await c.query("begin");
@@ -96,4 +98,5 @@ for (const [cat, nome, desc, svg, dest] of [...LISTA].reverse()) {
   if (r.rowCount) { const m = await c.query("insert into media (kind, mime, bytes) values ('produto','image/webp',$1) returning id", [b]); await c.query("insert into product_images (product_id, media_id, sort) values ($1,$2,0)", [r.rows[0].id, m.rows[0].id]); n++; }
   await c.query("commit");
 }
+await c.query("insert into settings (key, value) values ('catalogo_criado','sim') on conflict do nothing");
 await c.end(); console.log(`Catálogo em dia: ${n} produtos novos, ${LISTA.length - n} já existiam.`);
